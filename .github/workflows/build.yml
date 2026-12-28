@@ -1,0 +1,32 @@
+name: Build
+
+# The built page stands in this repository, so nothing else would notice when it can no longer be built from its source.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build from source
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: source/package-lock.json
+      - run: npm ci
+        working-directory: source
+      - run: npm run build
+        working-directory: source
+      - name: The page in this repository names files that exist
+        run: grep -oE 'assets/[^"]+' index.html | xargs ls -l
+      - name: The page in this repository was built from this source
+        run: git diff --stat --exit-code -- index.html assets
