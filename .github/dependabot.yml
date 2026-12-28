@@ -8,3 +8,5 @@ updates:
     schedule: { interval: monthly }
     groups:
       all: { patterns: ["*"] }
+    ignore: # a new main version of React or Vite needs a look at the page
+      - { dependency-name: "*", update-types: ["version-update:semver-major"] }

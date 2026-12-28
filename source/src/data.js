@@ -49,6 +49,18 @@ export const projects = [
   },
 ]
 
+/* Everything here can be tried or read by anyone. */
+export const openSource = [
+  { name: 'Laravel Map', kind: 'TypeScript', full: 'VS Code extension & CLI', href: 'https://github.com/Chrisyesaya/laravel-map',
+    body: 'Shows which tables and columns every API of a Laravel project reads and changes, without running it.' },
+  { name: 'SchemaViz', kind: 'Python', full: 'Test data & diagrams', href: 'https://github.com/Chrisyesaya/schemaviz',
+    body: 'Draws a database schema and fills it with test data that satisfies every key and constraint.' },
+  { name: 'Nest', kind: 'React', full: 'Personal finance', href: 'https://chrisyesaya.github.io/nest/',
+    body: 'Answers one question: how much can I still spend today? Works offline and without an account.' },
+  { name: 'Timeminder', kind: 'Flutter', full: 'Android calendar', href: 'https://github.com/Chrisyesaya/timeminder-unduh',
+    body: 'A calendar with silent reminders that keep working after a restart and without a connection.' },
+]
+
 export const capabilities = [
   { title: 'Mobile', items: ['Flutter & Dart', 'Role-based app flows', 'Camera & barcode scanning', 'REST API integration'] },
   { title: 'Backend', items: ['Laravel & PHP', 'API design', 'SQL Server (SSMS)', 'MySQL · PostgreSQL'] },

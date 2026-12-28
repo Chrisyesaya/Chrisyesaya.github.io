@@ -10,7 +10,8 @@
   --ink-2: #0E0E0E;
   --bone: #EDEBE6;
   --mute: rgba(237, 235, 230, .58);
-  --faint: rgba(237, 235, 230, .34);
+  --faint: rgba(237, 235, 230, .54);
+  --off: rgba(237, 235, 230, .34); /* only while another row is pointed at */
   --line: rgba(237, 235, 230, .13);
   --accent: #9DB8FF;
   --ok: #7BD88F;
@@ -44,8 +45,12 @@ html.lenis, html.lenis body { height: auto }
 .veil { position: fixed; inset: 0; z-index: 1; background: var(--ink); pointer-events: none }
 .page { position: relative; z-index: 2 }
 
-/* nav */
-.nav { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 80; mix-blend-mode: difference; color: #fff;
+.faint { color: var(--faint) }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+
+/* nav, with a dark edge so that what scrolls under it does not run through the words */
+.navshade { position: fixed; inset: 0 0 auto; height: calc(96px + env(safe-area-inset-top, 0px)); z-index: 70; pointer-events: none; background: linear-gradient(var(--ink) 45%, transparent) }
+.nav { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 80; color: var(--bone);
   display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 18px }
 .nav .links-nav { display: flex; gap: 24px }
 .nav a.lnk { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; position: relative; padding-block: 6px }
@@ -88,10 +93,13 @@ section.block { padding-block: clamp(80px, 14vh, 160px) }
 /* work index */
 .rows { list-style: none; margin: 0; padding: 0 }
 .rowi { border-bottom: 1px solid var(--line); position: relative }
-.rowi > button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, auto); align-items: center; gap: 20px; padding-block: clamp(18px, 2.6vw, 34px) }
+.rowi > button, .rowa { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, auto); align-items: center; gap: 20px; padding-block: clamp(18px, 2.6vw, 34px) }
 .rowi .idx { font: 500 12px var(--mono); color: var(--faint) }
 .rowi .nm { font: 800 clamp(36px, 6.2vw, 108px)/.9 var(--display); font-variation-settings: "wdth" 72; text-transform: uppercase; letter-spacing: -.005em; transition: color .4s var(--ease-out) }
-.rows:hover .rowi .nm { color: var(--faint) }
+.rows:hover .rowi .nm { color: var(--off) }
+.nm.small { display: block; font-size: clamp(30px, 4.2vw, 68px) }
+.about { display: block; margin-top: 10px; max-width: 52ch; color: var(--mute) }
+.rowa:focus-visible, .rowi > button:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px }
 .rows .rowi:hover .nm, .rows .rowi.open .nm { color: var(--bone) }
 .rowi .meta { text-align: right; display: flex; flex-direction: column; gap: 4px; align-items: flex-end }
 .rowi .meta span:first-child { color: var(--bone) }
@@ -106,7 +114,7 @@ section.block { padding-block: clamp(80px, 14vh, 160px) }
 .detail .tags span { font: 500 11.5px var(--mono); border: 1px solid var(--line); padding: 5px 10px; border-radius: 999px; color: var(--bone) }
 .detail .mviz { height: 230px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden }
 @media (max-width: 760px) {
-  .rowi > button { grid-template-columns: 34px minmax(0, 1fr) }
+  .rowi > button, .rowa { grid-template-columns: 34px minmax(0, 1fr) }
   .rowi .meta { grid-column: 2; align-items: flex-start; text-align: left; flex-direction: row; flex-wrap: wrap; gap: 10px }
   .detail .in { grid-template-columns: 1fr; padding-left: 54px }
   .detail .mviz { height: 190px }

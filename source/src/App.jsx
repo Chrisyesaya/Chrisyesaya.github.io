@@ -3,7 +3,7 @@ import { motion, AnimatePresence, MotionConfig, useScroll, useTransform, useRedu
 import Lenis from 'lenis'
 import Silk from './components/Silk.jsx'
 import Viz from './components/Viz.jsx'
-import { projects, capabilities, tools, EMAIL, LINKEDIN } from './data.js'
+import { projects, openSource, capabilities, tools, EMAIL, LINKEDIN } from './data.js'
 
 const EASE = [0.22, 1, 0.36, 1]
 const GMAIL = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`
@@ -19,7 +19,8 @@ function useJakartaTime() {
 /* Characters slide up out of a clipped line. */
 function Split({ text, delay = 0, step = .028 }) {
   return (
-    <span className="line" aria-label={text}>
+    <span className="line">
+      <span className="unseen">{text}</span>
       {[...text].map((c, i) => (
         <motion.span key={i} className="ch" aria-hidden="true"
           initial={{ y: '108%' }} animate={{ y: '0%' }}
@@ -67,7 +68,7 @@ function Hero() {
       </div>
       <motion.div className="base mono" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1.25 }}>
         <span className="status"><i />Open to work &amp; collaboration</span>
-        <span>5 projects · Mobile · Backend · ML</span>
+        <span>{projects.length + openSource.length} projects · Mobile · Backend · ML</span>
         <span>Scroll ↓</span>
       </motion.div>
     </section>
@@ -110,7 +111,7 @@ function Work() {
               <button type="button" aria-expanded={isOpen} aria-controls={'d-' + p.id} onClick={() => setOpen(isOpen ? null : p.id)}>
                 <span className="idx">{String(i + 1).padStart(2, '0')}</span>
                 <span className="nm">{p.name}</span>
-                <span className="meta mono"><span>{p.kind}<i className="plus" aria-hidden="true" /></span><span style={{ color: 'var(--faint)' }}>{p.full}</span></span>
+                <span className="meta mono"><span>{p.kind}<i className="plus" aria-hidden="true" /></span><span className="faint">{p.full}</span></span>
               </button>
               <AnimatePresence initial={false}>
                 {isOpen && (
@@ -129,6 +130,29 @@ function Work() {
             </motion.li>
           )
         })}
+      </ul>
+    </section>
+  )
+}
+
+/* ---------- open source: every row leads to the project itself ---------- */
+function OpenSource() {
+  return (
+    <section className="block wrap" id="open-source">
+      <Reveal className="shead">
+        <h2>Open to try<sup>({openSource.length})</sup></h2>
+        <p>My own projects, free for anyone to use or read.</p>
+      </Reveal>
+      <ul className="rows">
+        {openSource.map((p, i) => (
+          <motion.li key={p.name} className="rowi" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '0px 0px -8% 0px' }} transition={{ duration: .8, ease: EASE, delay: i * .06 }}>
+            <a className="rowa" href={p.href} target="_blank" rel="noopener noreferrer">
+              <span className="idx">{String(i + 1).padStart(2, '0')}</span>
+              <span><span className="nm small">{p.name}</span><span className="about">{p.body}</span></span>
+              <span className="meta mono"><span>{p.kind} ↗</span><span className="faint">{p.full}</span></span>
+            </a>
+          </motion.li>
+        ))}
       </ul>
     </section>
   )
@@ -227,17 +251,19 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <Silk reduced={reduced} />
       <motion.div className="veil" style={{ opacity: veil }} />
+      <div className="navshade" aria-hidden="true" />
       <Nav />
       <main className="page">
         <Hero />
         <Statement />
         <Work />
+        <OpenSource />
         <Capabilities />
         <Journey />
         <Contact />
         <footer className="wrap mono">
           <span>© 2026 Christopher Yesaya Susanto</span>
-          <span style={{ color: 'var(--faint)' }}>Built with React, Framer Motion &amp; a WebGL silk shader</span>
+          <span className="faint">Built with React, Framer Motion &amp; a WebGL silk shader</span>
           <a href="#top">Back to top ↑</a>
         </footer>
       </main>
